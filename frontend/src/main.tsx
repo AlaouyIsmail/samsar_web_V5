@@ -15,6 +15,9 @@ import { AgentProfilePublic } from './app/pages/AgentProfilePublic'
 import { ProtectedRoute } from './app/components/ProtectedRoute'
 import './styles/index.css'
 
+
+
+
 const ADMIN_PATH = 'portail-gestion-s4ms4r-2026'
 
 const router = createBrowserRouter([
@@ -27,6 +30,11 @@ const router = createBrowserRouter([
   { path: '/agent/register',        Component: AgentRegister },
   { path: '/agent/payment-pending', Component: PaymentPending },
   { path: '/agent/dashboard', element: <ProtectedRoute role="agent"><AgentDashboard /></ProtectedRoute> },
+  { path: '/agent/dashboard/properties', element: <ProtectedRoute role="agent"><AgentDashboard /></ProtectedRoute> },
+  { path: '/agent/dashboard/contracts', element: <ProtectedRoute role="agent"><AgentDashboard /></ProtectedRoute> },
+  { path: '/agent/dashboard/notifications', element: <ProtectedRoute role="agent"><AgentDashboard /></ProtectedRoute> },
+  { path: '/agent/dashboard/profile', element: <ProtectedRoute role="agent"><AgentDashboard /></ProtectedRoute> },
+
   { path: `/${ADMIN_PATH}`,  element: <ProtectedRoute role="admin"><AdminPanel /></ProtectedRoute> },
   { path: '/admin', element: <div className="min-h-screen bg-pearl-warm flex items-center justify-center"><p className="font-display text-8xl text-ink/8">404</p></div> },
   { path: '*',     element: <div className="min-h-screen bg-pearl-warm flex items-center justify-center"><p className="font-display text-8xl text-ink/8">404</p></div> },

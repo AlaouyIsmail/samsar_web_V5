@@ -19,11 +19,9 @@ function ValidDot({ show }: { show: boolean }) {
     </span>
   )
 }
-
 function FieldIcon({ children }: { children: React.ReactNode }) {
   return <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink/25 group-focus-within:text-teal transition-colors duration-200">{children}</span>
 }
-
 /* ── password hints ── */
 function PwdHint({ ok, text }: { ok: boolean; text: string }) {
   return (
@@ -33,7 +31,6 @@ function PwdHint({ ok, text }: { ok: boolean; text: string }) {
     </p>
   )
 }
-
 /* ── floating stat card ── */
 function FloatCard({ icon, label, value, sub, delay, extra }: any) {
   return (
@@ -49,7 +46,6 @@ function FloatCard({ icon, label, value, sub, delay, extra }: any) {
     </div>
   )
 }
-
 /* ══════════════════════════════════════════
    PAYMENT STEP  (unchanged logic, new skin)
 ══════════════════════════════════════════ */
@@ -59,12 +55,12 @@ function PaymentStep({ regData }: { regData: any }) {
     `👤 Nom: ${regData?.name}\n📧 Email: ${regData?.email}\n📱 Tél: ${regData?.phone||'N/A'}\n📍 Ville: ${regData?.city||'N/A'}\n\n` +
     `Ci-joint mon reçu de paiement de 349 MAD.\nMerci d'activer mon compte 🙏`
   )
-  const waLink = `https://wa.me/212600000000?text=${waMsg}`
+  const waLink = `https://wa.me/212621009804?text=${waMsg}`
 
   return (
-    <div className="min-h-screen bg-pearl-warm">
+    <div className="h-[100vh] bg-pearl-warm">
       <Navbar />
-      <div className="flex items-center justify-center min-h-screen px-4 py-24 pt-28">
+      <div className="flex items-center justify-center h-[100vh] px-4 py-24 pt-28">
         <div className="w-full max-w-lg">
 
           {/* stepper */}
@@ -306,9 +302,9 @@ export function AgentRegister() {
         .cta-arrow { transition: transform .25s; }
       `}</style>
 
-      <div className="min-h-screen bg-pearl-warm">
+      <div className="h-[100vh] bg-pearl-warm">
         <Navbar />
-        <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
+        <div className="grid grid-cols-1 lg:grid-cols-2 h-[100vh]">
 
           {/* ── LEFT: FORM ── */}
           <div className="anim-slide-left flex flex-col justify-center px-8 lg:px-16 py-24 pt-28 bg-white relative">
@@ -323,9 +319,9 @@ export function AgentRegister() {
 
               <p className="eyebrow anim-fade-up-1">Inscription</p>
               <h1 className="font-display text-[2.6rem] leading-tight text-ink mb-1 anim-fade-up-2">
-                Créer un<br/>compte agent
+                Créer un  compte agent
               </h1>
-              <p className="text-ink/45 text-sm mb-8 anim-fade-up-3">
+              <p className="text-ink/45 text-sm mb-3 anim-fade-up-3">
                 Rejoignez +350 agents professionnels sur SAMSAR
               </p>
 

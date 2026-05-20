@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router'
 import { Navbar } from '../components/Navbar'
-import { api, formatPrice, formatDate } from '../../lib/api'
+import { api, formatPrice, formatDate, getImageUrl } from '../../lib/api'
 import { Heart, Bookmark, Eye, MessageCircle, MapPin, Bed, Bath, Maximize2, ChevronLeft, ChevronRight, Phone, Star, ArrowLeft, Share2, TrendingUp } from 'lucide-react'
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
 
@@ -50,7 +50,7 @@ export function PropertyDetail() {
   )
 
   const images = Array.isArray(property.images) && property.images.length
-    ? property.images : ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=85']
+    ? property.images.map(getImageUrl) : ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1400&q=85']
 
   const handleWA = async () => {
     try { await api.whatsappClick(id) } catch {}

@@ -8,7 +8,13 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  app.enableCors({ origin: process.env.FRONTEND_URL || '*', credentials: true });
+  
+  // SOLUTION CORS : Autorise dynamiquement toutes les connexions (Web, Expo, Mobile)
+  app.enableCors({ 
+    origin: true, 
+    credentials: true,
+  });
+  
   app.setGlobalPrefix('api');
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   app.useStaticAssets(join(process.cwd(), 'uploads'), { prefix: '/uploads' });
@@ -22,16 +28,6 @@ async function bootstrap() {
 | Rôle | Email | Password |
 |------|-------|----------|
 | Admin | admin@samsar.ma | admin123 |
-| Agent actif | karim@samsar.ma | agent123 |
-| Agent actif | fatima@samsar.ma | agent123 |
-| Agent inactif | youssef@samsar.ma | agent123 |
-
-## Flux de test
-1. **POST /api/auth/login** → copier le token
-2. Cliquer **Authorize** → coller le token
-3. **GET /api/agent/dashboard** → voir stats
-4. **POST /api/properties** → créer annonce
-5. **POST /api/contracts** → générer contrat
     `)
     .setVersion('2.0')
     .addBearerAuth()

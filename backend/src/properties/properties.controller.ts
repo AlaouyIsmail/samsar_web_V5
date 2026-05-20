@@ -33,7 +33,7 @@ export class PropertiesController {
   @ApiOperation({ summary: 'Update own property' })
   update(@Param('id', ParseIntPipe) id: number, @Body() dto: any, @Request() req) { return this.svc.update(id, req.user.id, dto); }
 
-  @Delete(':id') @UseGuards(JwtAuthGuard, RolesGuard) @Roles('agent') @ApiBearerAuth()
-  @ApiOperation({ summary: 'Delete own property' })
+  @Delete(':id') @UseGuards(JwtAuthGuard, RolesGuard) @Roles('agent', 'admin') @ApiBearerAuth()
+  @ApiOperation({ summary: 'Delete property (agent or admin)' })
   remove(@Param('id', ParseIntPipe) id: number, @Request() req) { return this.svc.remove(id, req.user.id); }
 }

@@ -14,13 +14,14 @@ export class PropertiesService {
   ) {}
 
   async findAll(query: any) {
-    const { city, type, propertyType, minPrice, maxPrice, page = 1, limit = 20 } = query;
+    const { city, type, propertyType, minPrice, maxPrice, agentId, page = 1, limit = 20 } = query;
     let qb = this.propRepo.createQueryBuilder('p').where('p.status = :status', { status: 'AVAILABLE' });
     if (city) qb = qb.andWhere('p.city LIKE :city', { city: `%${city}%` });
     if (type) qb = qb.andWhere('p.type = :type', { type });
     if (propertyType) qb = qb.andWhere('p.propertyType = :pt', { pt: propertyType });
     if (minPrice) qb = qb.andWhere('p.price >= :min', { min: +minPrice });
     if (maxPrice) qb = qb.andWhere('p.price <= :max', { max: +maxPrice });
+    if (agentId) qb = qb.andWhere('p.agentId = :agentId', { agentId: +agentId });
     qb = qb.orderBy('p.isFeatured', 'DESC').addOrderBy('p.createdAt', 'DESC');
     qb = qb.skip((+page - 1) * +limit).take(+limit);
     const [items, total] = await qb.getManyAndCount();
@@ -89,10 +90,21 @@ export class PropertiesService {
 
   async remove(id: number, userId: number) {
     const agent = await this.agentRepo.findOne({ where: { userId } });
-    if (!agent) throw new ForbiddenException('Agent introuvable');
-    const prop = await this.propRepo.findOne({ where: { id, agentId: agent.id } });
+    
+    // Check if the user is an admin or an agent
+    const userRole = (await this.agentRepo.manager.query(`SELECT role FROM users WHERE id = ?`, [userId]))[0]?.role;
+    
+    let prop;
+    if (userRole === 'admin') {
+      prop = await this.propRepo.findOne({ where: { id } });
+    } else {
+      if (!agent) throw new ForbiddenException('Agent introuvable');
+      prop = await this.propRepo.findOne({ where: { id, agentId: agent.id } });
+    }
+    
     if (!prop) throw new NotFoundException('Annonce introuvable');
-    await this.propRepo.update(id, { status: 'INACTIVE' });
+    await this.statsRepo.delete({ propertyId: id });
+    await this.propRepo.delete(id);
     return { message: 'Annonce supprimée' };
   }
 

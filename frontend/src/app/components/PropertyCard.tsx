@@ -12,7 +12,7 @@ import {
   Star,
 } from 'lucide-react'
 
-import { api, formatPrice } from '../../lib/api'
+import { api, formatPrice, getImageUrl } from '../../lib/api'
 
 export function PropertyCard({
   p,
@@ -25,10 +25,7 @@ export function PropertyCard({
   const [saved, setSaved] = useState(false)
   const [likes, setLikes] = useState(p.stats?.likes || 0)
 
-  const img =
-    Array.isArray(p.images) && p.images.length
-      ? p.images[0]
-      : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80'
+  const img = getImageUrl(Array.isArray(p.images) && p.images.length ? p.images[0] : null)
 
   const onLike = async (e: any) => {
     e.preventDefault()

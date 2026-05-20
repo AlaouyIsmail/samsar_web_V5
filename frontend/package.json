@@ -15,10 +15,11 @@
     "react-countup": "^6.5.3",
     "react-dom": "^18.3.1",
     "react-leaflet": "^4.2.1",
-    "react-router": "^7.2.0"
+    "react-router": "^7.2.0",
+    "recharts": "^3.8.1"
   },
   "devDependencies": {
-    "@types/leaflet": "^1.9.14",
+    "@types/leaflet": "^1.9.21",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",

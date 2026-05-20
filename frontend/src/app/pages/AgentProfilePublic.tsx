@@ -105,7 +105,7 @@ export function AgentProfilePublic() {
 
           {properties && properties.length > 0 ? (
              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-               {properties.map((p: any) => <PropertyCard key={p.id} property={p} />)}
+               {properties.map((p: any) => <PropertyCard key={p.id} p={p} />)}
              </div>
           ) : (
              <div className="text-center py-20 text-ink/40 bg-white rounded-3xl border border-ink/5 flex flex-col items-center">

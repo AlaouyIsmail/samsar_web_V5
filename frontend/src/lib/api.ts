@@ -57,6 +57,13 @@ export const api = {
 export const formatPrice = (p: number) => new Intl.NumberFormat('fr-MA', { style: 'currency', currency: 'MAD', maximumFractionDigits: 0 }).format(p)
 export const formatDate = (d: any) => new Intl.DateTimeFormat('fr-MA', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(d))
 
+export const getImageUrl = (url: string) => {
+  if (!url) return 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80';
+  if (url.startsWith('http') || url.startsWith('https')) return url;
+  if (url.startsWith('file://')) return 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80'; // Cannot load local mobile files on web
+  return url; // Assuming relative URLs like /uploads/... will be handled by Vite proxy
+}
+
 // Extra admin methods
 export const adminExtra = {
   pendingAgents: () => req('/admin/agents/pending'),
